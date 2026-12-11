@@ -1,0 +1,15 @@
+---
+// Category glyphs drawn in the same line style as the original illustrations.
+import type { Category } from '../data/gifts';
+interface Props { cat: Category; class?: string }
+const { cat, class: cls = '' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#4d563e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  {cat === 'ropa' && (<><path d="M22 10h20l12 10-6 8-5-3v29H21V25l-5 3-6-8z" fill="#fbf8f2"/><path d="M26 10c1 4 3 6 6 6s5-2 6-6"/><path d="M27 44h10"/></>)}
+  {cat === 'dormir' && (<><path d="M40 12a18 18 0 1 0 14 26A16 16 0 0 1 40 12z" fill="#fbf8f2"/><path d="M16 46h20a6 6 0 0 0 0-12 9 9 0 0 0-17 2 5 5 0 0 0-3 10z" fill="#fff"/></>)}
+  {cat === 'comer' && (<><path d="M27 8h10v6H27z" fill="#fbf8f2"/><path d="M24 14h16l2 6v30a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6V20z" fill="#fff"/><path d="M28 30h8m-8 8h8m-8 8h5"/></>)}
+  {cat === 'bano' && (<><path d="M14 36h36a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14z" fill="#fff"/><path d="M38 34c0-6 3-10 8-10 4 0 6 3 6 6l-5 2" fill="#fbf8f2"/><circle cx="45" cy="28" r="1" fill="#4d563e"/><path d="M14 36c2-4 6-6 10-4"/></>)}
+  {cat === 'paseo' && (<><path d="M12 18h6l6 20h24a12 12 0 0 0-12-14h-6z" fill="#fbf8f2"/><path d="M24 38h24"/><circle cx="26" cy="50" r="5" fill="#fff"/><circle cx="46" cy="50" r="5" fill="#fff"/></>)}
+  {cat === 'cuidado' && (<><path d="M32 52S12 40 12 25a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 15-20 27-20 27z" fill="#fff"/><path d="M26 30h12m-6-6v12"/></>)}
+  {cat === 'juego' && (<><path d="M32 10l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#fff"/></>)}
+</svg>
