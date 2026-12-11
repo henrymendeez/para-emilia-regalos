@@ -1,0 +1,11 @@
+{
+  // Static site on Cloudflare Workers (assets only, no Worker code).
+  // Deployed by Workers Builds from main. Staging host until the case study launches.
+  "name": "para-emilia-regalos",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+  "routes": [{ "pattern": "regalos.estudioplavi.com", "custom_domain": true }],
+}
