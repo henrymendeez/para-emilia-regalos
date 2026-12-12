@@ -12,5 +12,8 @@
   // Pull requests get a preview from Workers Builds (`npx wrangler preview`),
   // which needs this block, even empty.
   "previews": {},
-  "routes": [{ "pattern": "regalos.estudioplavi.com", "custom_domain": true }],
+  "routes": [
+    { "pattern": "regalos.estudioplavi.com", "custom_domain": true },
+    { "pattern": "regalos.bodafatimayhenry.online", "custom_domain": true },
+  ],
 }
