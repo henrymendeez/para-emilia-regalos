@@ -1,0 +1,129 @@
+/*
+  Polish layer over the original registry (plan rounds 1 to 4).
+  Restyles only: every product, text and the layout stay as in the original.
+  Motion uses transform and opacity, and is off with prefers-reduced-motion.
+*/
+
+/* "Familia" opens the private admin page, which the demo does not have. */
+.site-header .header-link[href="/admin"] { display: none; }
+
+/* ---------- One photo treatment: every product padded on a soft tinted square ---------- */
+.gallery-slide {
+  background: radial-gradient(120% 90% at 50% 40%, #fbf9f5 0%, #f2ede4 100%);
+}
+.gallery-slide img { padding: 7% 9%; }
+
+/* Galleries are focusable scroll regions. */
+.gallery-track:focus-visible {
+  outline: 3px solid var(--ebony, #2f2b26);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+
+/* ---------- Filters stay on screen while browsing ---------- */
+.gift-filters:not(.gift-cats) {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-inline: -8px;
+  padding: 10px 8px;
+  background: color-mix(in oklab, var(--sand-wash, #f7f4ee) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 0 0 22px 22px;
+}
+.gift-filters:not(.gift-cats).is-stuck { box-shadow: 0 10px 24px -18px rgb(77 86 62 / 0.55); }
+
+/* ---------- Category chips ---------- */
+.gift-cats { margin: -10px 0 26px; gap: 8px; }
+.gift-cats button {
+  min-height: 40px;
+  padding: 7px 13px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-color: color-mix(in oklab, var(--olive, #6b7559) 45%, transparent);
+}
+.gift-cats button[aria-pressed="true"] { background: var(--olive); color: #fff; border-color: var(--olive); }
+.gift-cats button:disabled { opacity: 0.45; cursor: default; }
+.gift-card[data-cat-hidden] { display: none !important; }
+.gift-cats-empty { margin: 8px 4px 28px; color: var(--olive); }
+
+@media (max-width: 639px) {
+  .gift-filters:not(.gift-cats),
+  .gift-cats {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+  .gift-filters::-webkit-scrollbar { display: none; }
+  .gift-filters button { flex: 0 0 auto; white-space: nowrap; }
+
+  /* ---------- Compact reserved cards on phones ---------- */
+  .gift-card.is-reserved {
+    display: grid !important;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px 10px 10px;
+    margin-bottom: 12px !important;
+  }
+  .gift-card.is-reserved .gift-photo { padding: 0; }
+  .gift-card.is-reserved .media-gallery { border-radius: 16px; }
+  .gift-card.is-reserved .gallery-slide { aspect-ratio: 1; }
+  .gift-card.is-reserved .gallery-slide img { padding: 8%; }
+  .gift-card.is-reserved .gallery-controls,
+  .gift-card.is-reserved .gift-status,
+  .gift-card.is-reserved .gift-tags,
+  .gift-card.is-reserved .store-links { display: none; }
+  .gift-card.is-reserved .gift-body { padding: 0; }
+  .gift-card.is-reserved h3 { font-size: 1.05rem; line-height: 1.25; margin: 0; }
+  .gift-card.is-reserved .reserved-footer {
+    justify-content: flex-start;
+    margin: 6px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .gift-card.is-reserved .reserved-note { font-size: 0.8125rem; }
+}
+
+/* ---------- Demo note on the reservation sheet ---------- */
+.demo-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: var(--olive, #6b7559);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  text-align: center;
+}
+.demo-note b {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .gift-card[data-reveal] {
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .gift-card[data-reveal="wait"] { opacity: 0; transform: translateY(28px) scale(0.985); }
+
+  .gift-progress-baby[data-hop] { animation: baby-hop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes baby-hop {
+    0%, 100% { translate: 0 0; }
+    35% { translate: 0 -16px; }
+    60% { translate: 0 0; }
+    78% { translate: 0 -5px; }
+  }
+}

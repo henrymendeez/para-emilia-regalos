@@ -42,6 +42,10 @@ export default {
         const total = data.gifts.length;
         data.progress = { reserved, total, percent: Math.round((reserved / total) * 100) };
       }
+      // Available gifts first, so guests see what they can still choose.
+      // Stable sort: the original order holds within each group.
+      const rank = (g) => (g.status === 'published' ? 0 : g.status === 'pending_reservation' ? 1 : 2);
+      data.gifts = data.gifts.map((g, i) => [g, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([g]) => g);
       return Response.json(data, { headers: { 'cache-control': 'no-store' } });
     }
 
