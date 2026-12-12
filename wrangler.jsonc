@@ -9,5 +9,8 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"],
   },
+  // Pull requests get a preview from Workers Builds (`npx wrangler preview`),
+  // which needs this block, even empty.
+  "previews": {},
   "routes": [{ "pattern": "regalos.estudioplavi.com", "custom_domain": true }],
 }
