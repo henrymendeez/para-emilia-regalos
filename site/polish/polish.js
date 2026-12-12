@@ -51,7 +51,9 @@ function renderChips(cards) {
         `<button type="button" data-cat="${key}" aria-pressed="${key === activeCat}"${n || key === 'all' ? '' : ' disabled'}>${label} <span>${n}</span></button>`,
     )
     .join('');
-  if (chips.dataset.html !== html) {
+  // Rebuild when the counts change, or if the buttons were ever cleared
+  // (seen on staging after hydration); they come back on the next render.
+  if (chips.dataset.html !== html || chips.childElementCount !== items.length) {
     chips.innerHTML = html;
     chips.dataset.html = html;
   }
