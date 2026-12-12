@@ -25,3 +25,5 @@ npm run deploy   # wrangler deploy (Workers Builds does this on push to main)
 
 Hosted on Cloudflare Workers at https://regalos.estudioplavi.com (staging).
 The earlier Astro redesign is kept on the `redesign-concept` branch.
+
+Deploys: Cloudflare Workers Builds runs `npm run build` then `npx wrangler deploy` on every push to main. If a push does not deploy, check that the Worker still shows the GitHub repo as connected (Settings, Builds).
