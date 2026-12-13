@@ -140,6 +140,7 @@
 .gift-grid > .gift-card,
 .gift-grid > .loading-card { margin-bottom: 0 !important; width: auto; }
 .gift-grid > .gift-card { display: flex !important; flex-direction: column; }
+.gift-grid > .gift-card[data-cat-hidden] { display: none !important; }
 .gift-grid > .gift-card .gift-body { display: flex; flex-direction: column; flex: 1; }
 .gift-grid > .gift-card .gift-footer { margin-top: auto; }
 .gift-grid > .gift-card .gift-body > :has(+ .gift-footer) { margin-bottom: 18px; }
@@ -230,61 +231,109 @@
   white-space: nowrap;
 }
 
-/* ---------- Status filter as one segmented switch; categories stay as chips ---------- */
-.gift-filters:not(.gift-cats) {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 4px;
-  width: min(100%, 620px);
-  margin-inline: 0;
-  padding: 5px;
-  border: 1.5px solid var(--olive, #6b7559);
-  border-radius: 999px;
-  background: color-mix(in oklab, #fff 88%, transparent);
-}
-.gift-filters:not(.gift-cats) button {
-  justify-content: center;
-  min-height: 42px;
-  padding: 6px 12px;
-  border: 0;
-  background: transparent;
-  text-align: center;
-  line-height: 1.15;
-  transition: background-color 0.25s, color 0.25s;
-}
-.gift-filters:not(.gift-cats) button.is-active { background: var(--olive); color: #fff; }
-.gift-filters:not(.gift-cats).is-stuck { border-radius: 999px; }
-.gift-cats { margin-top: 14px; }
-.gift-cats button { background: transparent; }
-
 @media (max-width: 639px) {
-  .gift-filters:not(.gift-cats) {
-    flex-wrap: initial;
-    overflow: visible;
-    margin-inline: 0;
-    padding: 4px;
-    width: 100%;
-    border-radius: 22px;
-  }
-  .gift-filters:not(.gift-cats) button {
-    flex-direction: column;
-    gap: 1px;
-    min-height: 50px;
-    padding: 4px 6px;
-    font-size: 0.78rem;
-    white-space: normal;
-    border-radius: 18px;
-  }
-  .gift-filters:not(.gift-cats) button span { font-size: 0.72rem; }
-  .gift-filters:not(.gift-cats).is-stuck { border-radius: 22px; }
-
   /* Keep the compact reserved row from the first polish round. */
   .gift-grid > .gift-card.is-reserved { display: grid !important; margin-bottom: 0 !important; }
+  .gift-grid > .gift-card.is-reserved[data-cat-hidden] { display: none !important; }
   .gift-grid > .gift-card.is-reserved .gift-body { display: block; }
 
   /* Phones: a little less air inside each card. */
   .gift-grid .gift-card:not(.is-reserved) .gift-body { padding: 16px 18px 18px; }
   .gift-grid .gift-card:not(.is-reserved) h3 { font-size: 1.4rem; }
   .gift-grid .gift-card .gift-description { margin-top: 4px; }
+}
+
+/* =====================================================================
+   Round 2b: products sooner. Compact intro, progress and heading; one
+   filter bar (categories plus a "Solo disponibles" switch).
+   ===================================================================== */
+.family-home .welcome-card { min-height: 0; padding: 26px 32px 22px; align-items: center; }
+.family-home .welcome-copy h1 { margin: 10px 0 8px; font-size: clamp(2rem, 1.2rem + 2.6vw, 3.4rem); line-height: 1.02; }
+.family-home .welcome-copy p { margin: 0; }
+.family-home .welcome-art { max-height: 220px; }
+.family-home .journey { margin-top: 16px; padding: 16px 22px 4px; }
+.family-home .journey-copy { display: none; }
+.family-home .gift-progress-figure { zoom: 0.78; margin-top: -6px; }
+.family-home .catalog-heading { margin-top: 26px; }
+.family-home .catalog-heading h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem); }
+
+/* Desktop: welcome and progress share one row. */
+@media (min-width: 900px) {
+  .family-home { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 20px; align-items: stretch; }
+  .family-home > * { grid-column: 1 / -1; }
+  .family-home > .welcome-card { grid-column: 1; }
+  .family-home > .journey { grid-column: 2; margin-top: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .family-home .welcome-card { flex-wrap: nowrap; }
+  .family-home .welcome-copy { flex: 1 1 auto; }
+  .family-home .welcome-art { flex: 0 0 230px; }
+  .family-home .welcome-art .hero-baby { max-height: 170px; }
+}
+
+@media (max-width: 639px) {
+  .family-home .welcome-card { padding: 18px 16px 12px 20px; border-radius: 26px 26px 38px; }
+  .family-home .welcome-copy h1 { font-size: clamp(1.7rem, 7.6vw, 2.1rem); margin: 8px 0 6px; }
+  .family-home .welcome-copy h1 .phone-break { display: none; }
+  .family-home .welcome-copy p { font-size: 0.9rem; }
+  .family-home .welcome-art { flex: 0 0 96px; max-height: 130px; }
+  .family-home .art-note { display: none; }
+  .family-home .journey { padding: 14px 16px 4px; border-radius: 24px; }
+  .family-home .journey-top h2 { font-size: 1.2rem; }
+  .family-home .journey-percent { font-size: 1rem; padding: 3px 10px; min-width: 0; }
+  .family-home .gift-progress-figure { zoom: 0.62; margin-top: -4px; }
+  .family-home .gift-progress-figure .journey-count { zoom: 1.5; margin-top: 0; }
+  .family-home .catalog-heading { margin-top: 20px; }
+  .family-home .catalog-heading h2 { font-size: 1.55rem; line-height: 1.1; }
+  .family-home .catalog-heading h2 br { display: none; }
+  .family-home .count-badge { font-size: 0.8rem; padding: 4px 10px; }
+}
+
+/* One filter bar: the app's status buttons stay (hidden) and are driven by the switch. */
+.gift-filters:not(.gift-cats) { display: none !important; }
+.gift-cats {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  align-items: center;
+  margin: 4px -8px 18px !important;
+  padding: 10px 8px !important;
+  background: color-mix(in oklab, var(--sand-wash, #f7f4ee) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 0 0 22px 22px;
+}
+.gift-cats.is-stuck { box-shadow: 0 10px 24px -18px rgb(77 86 62 / 0.55); }
+.gift-cats .avail-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 6px;
+  border-style: dashed;
+  background: #fff;
+}
+.gift-cats .avail-toggle i {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--olive, #6b7559) 25%, #fff);
+  transition: background-color 0.25s;
+}
+.gift-cats .avail-toggle i::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gift-cats .avail-toggle[aria-pressed="true"] { border-style: solid; background: #fff; color: var(--olive); }
+.gift-cats .avail-toggle[aria-pressed="true"] i { background: var(--olive); }
+.gift-cats .avail-toggle[aria-pressed="true"] i::after { transform: translateX(12px); }
+.gift-cats .cat-sep { flex: none; width: 1px; height: 26px; margin: 0 4px; background: color-mix(in oklab, var(--olive, #6b7559) 30%, transparent); }
+@media (max-width: 639px) {
+  .gift-cats { margin-inline: -16px !important; padding-inline: 16px !important; border-radius: 0; }
 }
