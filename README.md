@@ -23,6 +23,18 @@ What differs from the original, and only this:
   lists available gifts first (stable order within each group). The script
   waits for the gifts to load before touching the page, so React hydration is
   untouched. Remove the two tags in `index.html` to get the faithful copy back.
+  Round 2 (client showcase): an even three-column grid that reads left to
+  right, shorter cards (landscape photo, arrows over the photo, "Nos gusta
+  por" as tags, the store link on one line, one-row pack items), one compact
+  full-width banner (welcome and progress as one band split by a dashed
+  rule, side by side on desktop; the title reads "Lista de regalos para
+  Emilia", drawn in CSS over the app's hydrated heading; eyebrows, speech bubble and progress subtitle
+  hidden), no header logo (the "Familia" link floats bottom left), and one sticky filter bar: a "Solo disponibles"
+  switch that drives the app's own (hidden) status buttons, then the
+  category chips. The progress bar idles: the baby crawls in place and
+  floats little hearts, a glint runs along the filled part, the star
+  twinkles (all off with reduced motion). Three
+  all-caps names got a normal-case `displayName` in the snapshot.
 
 - **Demo admin** at `/admin` (the header's "Familia" link, as in the original).
   The original had a private backend for the family; this copy has no

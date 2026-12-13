@@ -26,6 +26,14 @@ function buildChips(filters) {
   chips.setAttribute('role', 'group');
   chips.setAttribute('aria-label', 'Filtrar por categoría');
   chips.addEventListener('click', (e) => {
+    const toggle = e.target.closest('.avail-toggle');
+    if (toggle) {
+      // Drive the app's own status buttons (hidden), so its logic stays in charge.
+      const [all, avail] = statusButtons();
+      (isAvailOnly() ? all : avail)?.click();
+      requestAnimationFrame(() => { schedule(); keepGridInView(); });
+      return;
+    }
     const btn = e.target.closest('button[data-cat]');
     if (!btn || btn.disabled) return;
     activeCat = btn.dataset.cat;
@@ -34,6 +42,9 @@ function buildChips(filters) {
   });
   filters.after(chips);
 }
+
+const statusButtons = () => [...document.querySelectorAll('.gift-filters:not(.gift-cats) button')];
+const isAvailOnly = () => statusButtons()[1]?.getAttribute('aria-pressed') === 'true';
 
 function renderChips(cards) {
   const counts = new Map();
@@ -45,7 +56,8 @@ function renderChips(cards) {
     (a, b) => (CAT_ORDER.indexOf(a) + 1 || 99) - (CAT_ORDER.indexOf(b) + 1 || 99),
   );
   const items = [['all', 'Todas', cards.length], ...cats.map((c) => [c, c, counts.get(c) || 0])];
-  const html = items
+  const availCount = statusButtons()[1]?.querySelector('span')?.textContent || '';
+  const html = `<button type="button" class="avail-toggle" aria-pressed="${isAvailOnly()}"><i aria-hidden="true"></i>Solo disponibles <span>${availCount}</span></button><span class="cat-sep" aria-hidden="true"></span>` + items
     .map(
       ([key, label, n]) =>
         `<button type="button" data-cat="${key}" aria-pressed="${key === activeCat}"${n || key === 'all' ? '' : ' disabled'}>${label} <span>${n}</span></button>`,
@@ -53,7 +65,7 @@ function renderChips(cards) {
     .join('');
   // Rebuild when the counts change, or if the buttons were ever cleared
   // (seen on staging after hydration); they come back on the next render.
-  if (chips.dataset.html !== html || chips.childElementCount !== items.length) {
+  if (chips.dataset.html !== html || chips.childElementCount !== items.length + 2) {
     chips.innerHTML = html;
     chips.dataset.html = html;
   }
@@ -87,14 +99,11 @@ function applyCategory() {
 }
 
 function keepGridInView() {
-  const filters = document.querySelector('.gift-filters:not(.gift-cats)');
-  const anchor = chips || filters;
+  // Bring the top of the list back under the sticky bar after a filter change.
+  const anchor = chips?.previousElementSibling?.dataset.stickySentinel ? chips.previousElementSibling : chips;
   if (!anchor) return;
   const top = anchor.getBoundingClientRect().top;
-  if (top < 0 || (filters && filters.classList.contains('is-stuck'))) {
-    const y = window.scrollY + (chips || filters).getBoundingClientRect().top - 8 - (filters?.offsetHeight || 0);
-    window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
-  }
+  if (top < 0) window.scrollTo({ top: Math.max(0, window.scrollY + top - 4), behavior: reduceMotion ? 'auto' : 'smooth' });
 }
 
 /* ---------- Galleries: keyboard reachable, unique labels ---------- */
@@ -152,6 +161,8 @@ function watchProgress() {
   const baby = document.querySelector('.gift-progress-baby');
   if (!track || !baby) return;
   const now = track.getAttribute('aria-valuenow') || track.textContent;
+  // The idle glint runs only along the filled part of the road.
+  track.style.setProperty('--gp', String(Math.max(10, Number(track.getAttribute('aria-valuenow')) || 0)));
   if (lastProgress !== null && now !== lastProgress && !reduceMotion) {
     baby.removeAttribute('data-hop');
     void baby.offsetWidth;
@@ -173,11 +184,12 @@ function noteSheet() {
 
 /* ---------- Sticky filter shadow ---------- */
 function watchSticky() {
-  const filters = document.querySelector('.gift-filters:not(.gift-cats)');
+  const filters = chips;
   if (!filters || filters.dataset.sticky) return;
   filters.dataset.sticky = 'true';
   const sentinel = document.createElement('span');
   sentinel.setAttribute('aria-hidden', 'true');
+  sentinel.dataset.stickySentinel = 'true';
   sentinel.style.cssText = 'display:block;height:1px;margin-bottom:-1px';
   filters.before(sentinel);
   new IntersectionObserver(([e]) => filters.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(sentinel);
@@ -198,6 +210,9 @@ function schedule() {
     if (!document.querySelector('.gift-grid .gift-card')) return;
     const filters = document.querySelector('.gift-filters:not(.gift-cats)');
     if (filters && !chips?.isConnected && categories.size) buildChips(filters);
+    // Accessible name for the banner title (drawn in CSS); attribute only, after hydration.
+    const title = document.getElementById('welcome-title');
+    if (title && !title.hasAttribute('aria-label')) title.setAttribute('aria-label', 'Lista de regalos para Emilia');
     watchSticky();
     applyCategory();
     labelGalleries();
