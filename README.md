@@ -23,6 +23,11 @@ What differs from the original, and only this:
   lists available gifts first (stable order within each group). The script
   waits for the gifts to load before touching the page, so React hydration is
   untouched. Remove the two tags in `index.html` to get the faithful copy back.
+  Round 2 (client showcase): an even three-column grid that reads left to
+  right, shorter cards (landscape photo, arrows over the photo, "Nos gusta
+  por" as tags, the store link on one line, one-row pack items), and the
+  status filter as one segmented switch above the category chips. Three
+  all-caps names got a normal-case `displayName` in the snapshot.
 
 - **Demo admin** at `/admin` (the header's "Familia" link, as in the original).
   The original had a private backend for the family; this copy has no

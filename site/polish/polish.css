@@ -124,3 +124,167 @@
     78% { translate: 0 -5px; }
   }
 }
+
+/* =====================================================================
+   Client-showcase polish (2026-12, round 2)
+   ===================================================================== */
+
+/* ---------- Even grid: read left to right, so available gifts really come first ---------- */
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  columns: auto;
+  align-items: stretch;
+}
+.gift-grid > .gift-card,
+.gift-grid > .loading-card { margin-bottom: 0 !important; width: auto; }
+.gift-grid > .gift-card { display: flex !important; flex-direction: column; }
+.gift-grid > .gift-card .gift-body { display: flex; flex-direction: column; flex: 1; }
+.gift-grid > .gift-card .gift-footer { margin-top: auto; }
+.gift-grid > .gift-card .gift-body > :has(+ .gift-footer) { margin-bottom: 18px; }
+@media (max-width: 1023px) { .gift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (max-width: 639px) { .gift-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+/* ---------- Shorter cards ---------- */
+/* Landscape photo frame. */
+.gift-grid .gift-card:not(.is-reserved) .gallery-slide {
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+  overflow: hidden;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.gift-grid .gift-card:not(.is-reserved) .gallery-slide img { min-height: 0; max-height: 100%; padding: 4% 6%; }
+
+/* Photo arrows float over the photo instead of adding a row under it. */
+.gift-grid .gift-card .media-gallery { position: relative; }
+.gift-grid .gift-card:not(.is-reserved) .gallery-controls {
+  position: absolute;
+  inset: auto 10px 10px;
+  padding: 0;
+  pointer-events: none;
+}
+.gift-grid .gift-card .gallery-controls button { pointer-events: auto; width: 40px; height: 40px; box-shadow: 0 2px 8px rgb(77 86 62 / 0.15); }
+.gift-grid .gift-card .gallery-controls span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
+  font-weight: 700;
+}
+
+/* "Nos gusta por" as small tags instead of a boxed list. */
+.gift-reasons {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.gift-reasons h4 { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.gift-reasons ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+  line-height: 1.3;
+}
+.gift-reasons li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--sand, #e7ded2) 55%, transparent);
+  font-size: 0.8125rem;
+}
+
+/* Store link on one line, without the extra heading. */
+.store-links { margin-top: 12px; gap: 4px 16px; }
+.store-links h4 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.store-links a { min-height: 40px; }
+
+/* Packs: each item is one tidy row; the store button becomes a link. */
+.pack-items { margin-top: 16px; padding-top: 14px; }
+.pack-items > p { font-size: 0.8125rem; }
+.pack-list { gap: 8px; margin-top: 10px; }
+.pack-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 8px;
+}
+.pack-item-info { grid-template-columns: 44px minmax(0, 1fr); font-size: 0.8125rem; line-height: 1.35; }
+.pack-item-info img, .pack-thumb { width: 44px; height: 44px; border-radius: 10px; }
+.pack-item a {
+  width: auto !important;
+  min-height: 40px;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* ---------- Status filter as one segmented switch; categories stay as chips ---------- */
+.gift-filters:not(.gift-cats) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  width: min(100%, 620px);
+  margin-inline: 0;
+  padding: 5px;
+  border: 1.5px solid var(--olive, #6b7559);
+  border-radius: 999px;
+  background: color-mix(in oklab, #fff 88%, transparent);
+}
+.gift-filters:not(.gift-cats) button {
+  justify-content: center;
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  line-height: 1.15;
+  transition: background-color 0.25s, color 0.25s;
+}
+.gift-filters:not(.gift-cats) button.is-active { background: var(--olive); color: #fff; }
+.gift-filters:not(.gift-cats).is-stuck { border-radius: 999px; }
+.gift-cats { margin-top: 14px; }
+.gift-cats button { background: transparent; }
+
+@media (max-width: 639px) {
+  .gift-filters:not(.gift-cats) {
+    flex-wrap: initial;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 4px;
+    width: 100%;
+    border-radius: 22px;
+  }
+  .gift-filters:not(.gift-cats) button {
+    flex-direction: column;
+    gap: 1px;
+    min-height: 50px;
+    padding: 4px 6px;
+    font-size: 0.78rem;
+    white-space: normal;
+    border-radius: 18px;
+  }
+  .gift-filters:not(.gift-cats) button span { font-size: 0.72rem; }
+  .gift-filters:not(.gift-cats).is-stuck { border-radius: 22px; }
+
+  /* Keep the compact reserved row from the first polish round. */
+  .gift-grid > .gift-card.is-reserved { display: grid !important; margin-bottom: 0 !important; }
+  .gift-grid > .gift-card.is-reserved .gift-body { display: block; }
+
+  /* Phones: a little less air inside each card. */
+  .gift-grid .gift-card:not(.is-reserved) .gift-body { padding: 16px 18px 18px; }
+  .gift-grid .gift-card:not(.is-reserved) h3 { font-size: 1.4rem; }
+  .gift-grid .gift-card .gift-description { margin-top: 4px; }
+}
