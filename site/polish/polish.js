@@ -161,6 +161,8 @@ function watchProgress() {
   const baby = document.querySelector('.gift-progress-baby');
   if (!track || !baby) return;
   const now = track.getAttribute('aria-valuenow') || track.textContent;
+  // The idle glint runs only along the filled part of the road.
+  track.style.setProperty('--gp', String(Math.max(10, Number(track.getAttribute('aria-valuenow')) || 0)));
   if (lastProgress !== null && now !== lastProgress && !reduceMotion) {
     baby.removeAttribute('data-hop');
     void baby.offsetWidth;

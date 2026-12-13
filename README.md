@@ -31,7 +31,9 @@ What differs from the original, and only this:
   Emilia", drawn in CSS over the app's hydrated heading; eyebrows, speech bubble and progress subtitle
   hidden), no header logo (the "Familia" link floats bottom left), and one sticky filter bar: a "Solo disponibles"
   switch that drives the app's own (hidden) status buttons, then the
-  category chips. Three
+  category chips. The progress bar idles: the baby crawls in place and
+  floats little hearts, a glint runs along the filled part, the star
+  twinkles (all off with reduced motion). Three
   all-caps names got a normal-case `displayName` in the snapshot.
 
 - **Demo admin** at `/admin` (the header's "Familia" link, as in the original).

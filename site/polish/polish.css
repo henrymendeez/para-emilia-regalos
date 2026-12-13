@@ -482,3 +482,75 @@
 .family-home > .welcome-card::after,
 .family-home > .journey::before,
 .family-home > .journey::after { display: none !important; }
+
+/* =====================================================================
+   Round 2e: the progress bar idles.
+   The baby crawls in place and breathes out little hearts, a glint runs
+   along the filled part, and the star twinkles. Transform and opacity only;
+   off with prefers-reduced-motion.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .gift-progress-baby .storybook-baby {
+    transform-origin: 50% 90%;
+    animation: gp-crawl 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  @keyframes gp-crawl {
+    0%, 100% { transform: translateY(0) rotate(-3deg) scale(1, 1); }
+    25% { transform: translateY(-4px) rotate(0deg) scale(0.98, 1.03); }
+    50% { transform: translateY(0) rotate(3deg) scale(1.03, 0.97); }
+    75% { transform: translateY(-3px) rotate(0deg) scale(0.99, 1.02); }
+  }
+
+  /* Hearts float up from the baby, one after the other. */
+  .gift-progress-baby::before,
+  .gift-progress-baby::after {
+    content: "♥";
+    position: absolute;
+    left: 62%;
+    top: 0;
+    font-size: 28px;
+    line-height: 1;
+    color: #d9a3a0;
+    opacity: 0;
+    pointer-events: none;
+    animation: gp-heart 4.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .gift-progress-baby::after {
+    left: 14%;
+    font-size: 21px;
+    color: var(--olive, #6b7559);
+    animation-delay: 2.1s;
+  }
+  @keyframes gp-heart {
+    0% { opacity: 0; transform: translate(0, 6px) scale(0.4) rotate(-10deg); }
+    12% { opacity: 0.95; transform: translate(2px, -4px) scale(1) rotate(-4deg); }
+    55% { opacity: 0.75; transform: translate(-8px, -34px) scale(0.95) rotate(8deg); }
+    80%, 100% { opacity: 0; transform: translate(6px, -52px) scale(0.8) rotate(-6deg); }
+  }
+
+  /* A glint travels along the filled road, rests, and goes again. */
+  .gift-progress-shine {
+    stroke-dasharray: 7 400 !important;
+    stroke-linecap: round;
+    opacity: 0;
+    animation: gp-glint 3.6s cubic-bezier(0.65, 0, 0.35, 1) 0.8s infinite;
+  }
+  @keyframes gp-glint {
+    0% { stroke-dashoffset: 2; opacity: 0; }
+    10% { opacity: 0.9; }
+    55% { opacity: 0.9; }
+    65%, 100% { stroke-dashoffset: calc(-1 * (var(--gp, 40) - 9)); opacity: 0; }
+  }
+
+  /* The star twinkles. */
+  .gift-progress-sparkle {
+    display: inline-block;
+    animation: gp-twinkle 2.4s ease-in-out infinite;
+  }
+  @keyframes gp-twinkle {
+    0%, 100% { opacity: 0.5; transform: scale(0.85) rotate(-10deg); }
+    50% { opacity: 1; transform: scale(1.15) rotate(12deg); color: var(--olive, #6b7559); }
+  }
+}
+.family-home .gift-progress-track { overflow: visible; }
+.family-home .gift-progress-baby { width: 84px; }
