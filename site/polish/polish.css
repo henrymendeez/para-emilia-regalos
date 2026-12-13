@@ -424,3 +424,61 @@
   .family-home .gift-progress-figure { zoom: 0.5; }
   .family-home .gift-progress-figure .journey-count { zoom: 1.7; }
 }
+
+/* =====================================================================
+   Round 2d: the banner runs full width, and the title reads
+   "Lista de regalos para Emilia" (drawn in CSS so the app's server-rendered
+   heading, which React hydrates, is left as it is; polish.js sets the
+   matching accessible name).
+   ===================================================================== */
+.page-shell.family-home { padding-top: 0 !important; }
+.family-home > .welcome-card,
+.family-home > .journey {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 100vmax var(--moss-soft) !important;
+  clip-path: inset(0 -100vmax);
+}
+.family-home > .welcome-card { padding-top: 26px; }
+.family-home > .journey {
+  padding-bottom: 10px;
+  background-image: linear-gradient(to right, color-mix(in oklab, var(--olive) 40%, transparent) 50%, transparent 0);
+  background-size: 14px 2px;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+}
+/* A soft scalloped edge closes the band. */
+.family-home > .journey + * { margin-top: 0; }
+.family-home .catalog-heading { margin-top: 26px; }
+
+#welcome-title { font-size: 0 !important; line-height: 0; margin-bottom: 6px; }
+#welcome-title > * { display: none !important; }
+#welcome-title::before,
+#welcome-title::after {
+  display: block;
+  font-size: clamp(1.7rem, 1.1rem + 1.9vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+#welcome-title::before { content: "Lista de regalos"; color: var(--ebony, #2f2b26); }
+#welcome-title::after { content: "para Emilia"; color: var(--olive); }
+
+@media (min-width: 900px) {
+  .family-home > .welcome-card { clip-path: inset(0 0 0 -100vmax); padding: 28px 28px 24px 0; }
+  .family-home > .journey {
+    clip-path: inset(0 -100vmax 0 0);
+    padding: 24px 0 18px 28px;
+    background-image: linear-gradient(to bottom, color-mix(in oklab, var(--olive) 40%, transparent) 50%, transparent 0);
+    background-size: 2px 14px;
+    background-repeat: repeat-y;
+  }
+}
+@media (max-width: 639px) {
+  .family-home > .welcome-card { padding: 22px 0 10px; }
+  .family-home > .journey { padding: 12px 0 8px; }
+  #welcome-title::before, #welcome-title::after { font-size: 1.6rem; }
+}
+.family-home > .welcome-card::before,
+.family-home > .welcome-card::after,
+.family-home > .journey::before,
+.family-home > .journey::after { display: none !important; }

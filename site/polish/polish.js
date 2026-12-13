@@ -208,6 +208,9 @@ function schedule() {
     if (!document.querySelector('.gift-grid .gift-card')) return;
     const filters = document.querySelector('.gift-filters:not(.gift-cats)');
     if (filters && !chips?.isConnected && categories.size) buildChips(filters);
+    // Accessible name for the banner title (drawn in CSS); attribute only, after hydration.
+    const title = document.getElementById('welcome-title');
+    if (title && !title.hasAttribute('aria-label')) title.setAttribute('aria-label', 'Lista de regalos para Emilia');
     watchSticky();
     applyCategory();
     labelGalleries();

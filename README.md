@@ -26,8 +26,9 @@ What differs from the original, and only this:
   Round 2 (client showcase): an even three-column grid that reads left to
   right, shorter cards (landscape photo, arrows over the photo, "Nos gusta
   por" as tags, the store link on one line, one-row pack items), one compact
-  banner (welcome and progress drawn as one card split by a dashed rule,
-  side by side on desktop; eyebrows, speech bubble and progress subtitle
+  full-width banner (welcome and progress as one band split by a dashed
+  rule, side by side on desktop; the title reads "Lista de regalos para
+  Emilia", drawn in CSS over the app's hydrated heading; eyebrows, speech bubble and progress subtitle
   hidden), no header logo (the "Familia" link floats bottom left), and one sticky filter bar: a "Solo disponibles"
   switch that drives the app's own (hidden) status buttons, then the
   category chips. Three
