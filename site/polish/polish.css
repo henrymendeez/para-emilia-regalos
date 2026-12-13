@@ -337,3 +337,90 @@
 @media (max-width: 639px) {
   .gift-cats { margin-inline: -16px !important; padding-inline: 16px !important; border-radius: 0; }
 }
+
+/* =====================================================================
+   Round 2c: one compact banner, no header logo, floating "Familia".
+   The welcome and progress cards are drawn as one banner: welcome on the
+   left (top on phones), progress on the right (bottom), split by a dashed rule.
+   ===================================================================== */
+.site-header { padding: 0 !important; min-height: 0 !important; height: 0; transform: none !important; filter: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; contain: none !important; position: static !important; z-index: auto !important; }
+.site-header .brand { display: none !important; }
+.site-header .header-link {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 40;
+  box-shadow: 0 10px 24px -10px rgb(77 86 62 / 0.55), 0 3px 0 rgb(77 86 62 / 0.18);
+}
+
+.family-home { padding-top: 18px; }
+.family-home > .welcome-card,
+.family-home > .journey {
+  margin: 0;
+  border: 2px solid var(--olive);
+  background: var(--moss-soft);
+  box-shadow: none;
+}
+.family-home > .welcome-card { padding: 18px 22px 14px; border-bottom: 0; border-radius: 28px 28px 0 0; }
+.family-home > .journey {
+  margin-top: 0 !important;
+  padding: 12px 22px 2px;
+  border-top: 2px dashed color-mix(in oklab, var(--olive) 45%, transparent);
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 6px 0 rgb(77 86 62 / 0.13);
+}
+.family-home .welcome-card .eyebrow,
+.family-home .journey .eyebrow,
+.family-home .art-note,
+.family-home .hero-sparkle { display: none !important; }
+.family-home .welcome-copy h1 { margin: 0 0 4px; font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem); }
+.family-home .welcome-copy p { font-size: 0.9rem; }
+.family-home .welcome-art { min-height: 0; max-height: 120px; flex-direction: row; align-items: flex-end; justify-content: flex-end; gap: 2px; }
+.family-home .welcome-art > svg { position: static !important; transform: none !important; flex: none; margin: 0 !important; }
+.family-home .welcome-art > .hero-baby { width: auto; height: 124px; }
+.family-home .welcome-art > .golden-retriever { width: 76px; height: 70px; }
+.family-home .welcome-art > .bunny { display: none; }
+.family-home .journey-top h2 { margin: 0; font-size: 1.1rem; }
+.family-home .journey-percent { font-size: 0.95rem; padding: 2px 10px; min-width: 0; }
+.family-home .gift-progress-figure { zoom: 0.55; margin-top: -10px; }
+.family-home .gift-progress-figure .journey-count { zoom: 1.6; margin-top: -6px; }
+.family-home .catalog-heading { margin-top: 20px; }
+
+@media (min-width: 900px) {
+  .family-home { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
+  .family-home > .welcome-card {
+    grid-column: 1;
+    border-bottom: 2px solid var(--olive);
+    border-right: 0;
+    border-radius: 30px 0 0 30px;
+    box-shadow: 0 6px 0 rgb(77 86 62 / 0.13);
+    padding: 20px 26px;
+  }
+  .family-home > .journey {
+    grid-column: 2;
+    border-top: 2px solid var(--olive);
+    border-left: 2px dashed color-mix(in oklab, var(--olive) 45%, transparent);
+    border-radius: 0 30px 30px 0;
+    padding: 16px 24px 4px;
+    justify-content: center;
+  }
+  .family-home .welcome-art { flex: 0 0 230px; min-height: 130px; max-height: 130px; }
+  .family-home .gift-progress-figure { zoom: 0.62; margin-top: -4px; }
+}
+
+@media (max-width: 639px) {
+  .family-home { padding-top: 14px; }
+  .family-home > .welcome-card { padding: 14px 14px 8px 18px; border-radius: 24px 24px 0 0; }
+  .family-home > .journey { padding: 10px 16px 0; border-radius: 0 0 24px 24px; }
+  .family-home .welcome-copy h1 { font-size: 1.55rem; line-height: 1.05; }
+  .family-home .welcome-copy p { font-size: 0.82rem; margin-top: 2px; }
+  .family-home .welcome-art { flex: 0 0 96px; min-height: 96px; max-height: 96px; }
+  .family-home .welcome-art > .golden-retriever { display: none; }
+  .family-home .welcome-art > .hero-baby { height: 92px; }
+  .family-home .catalog-heading { margin-top: 16px; align-items: center; }
+  .family-home .catalog-heading h2 { font-size: 1.3rem; }
+  .family-home .catalog-heading .eyebrow,
+  .family-home .catalog-heading .count-badge { display: none; }
+  .family-home .gift-progress-figure { zoom: 0.5; }
+  .family-home .gift-progress-figure .journey-count { zoom: 1.7; }
+}

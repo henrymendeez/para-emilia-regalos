@@ -25,9 +25,10 @@ What differs from the original, and only this:
   untouched. Remove the two tags in `index.html` to get the faithful copy back.
   Round 2 (client showcase): an even three-column grid that reads left to
   right, shorter cards (landscape photo, arrows over the photo, "Nos gusta
-  por" as tags, the store link on one line, one-row pack items), a compact
-  intro (welcome and progress share a row on desktop; the progress
-  subtitle is hidden), and one sticky filter bar: a "Solo disponibles"
+  por" as tags, the store link on one line, one-row pack items), one compact
+  banner (welcome and progress drawn as one card split by a dashed rule,
+  side by side on desktop; eyebrows, speech bubble and progress subtitle
+  hidden), no header logo (the "Familia" link floats bottom left), and one sticky filter bar: a "Solo disponibles"
   switch that drives the app's own (hidden) status buttons, then the
   category chips. Three
   all-caps names got a normal-case `displayName` in the snapshot.
