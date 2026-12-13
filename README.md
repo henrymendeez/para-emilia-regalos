@@ -19,10 +19,23 @@ What differs from the original, and only this:
   code. They add one photo treatment, keyboard-reachable galleries with unique
   labels, sticky status filters, category chips, compact reserved cards on
   phones, cards that settle in on scroll, a hop for the progress baby, a demo
-  note on the reservation sheet, and hide the "Familia" admin link. The Worker
+  note on the reservation sheet. The Worker
   lists available gifts first (stable order within each group). The script
   waits for the gifts to load before touching the page, so React hydration is
   untouched. Remove the two tags in `index.html` to get the faithful copy back.
+
+- **Demo admin** at `/admin` (the header's "Familia" link, as in the original).
+  The original had a private backend for the family; this copy has no
+  database. A fake login lets anyone in. Gifts, packs, prices, store links,
+  options and images (by link or uploaded, shrunk to fit) can be added, edited,
+  hidden or deleted, and reservations can be seen and released. Everything is
+  saved in the visitor's own browser (localStorage). `site/demo/store.js`,
+  loaded first on both pages, serves that copy to the registry's
+  `GET /api/family/gifts` and logs each demo reservation, so changes show in
+  the list for that visitor only. "Restablecer demo" clears it and calls
+  `POST /api/demo/reset`, which drops the reservation cookie. The admin reuses
+  the original app's own admin styles (`.admin-*`, `.gift-editor`, still in its
+  compiled CSS) plus `site/admin/admin.css`.
 
 ## Run and deploy
 

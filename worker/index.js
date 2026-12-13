@@ -30,6 +30,11 @@ export default {
       );
     }
 
+    // "Restablecer demo" in /admin: forget this visitor's demo reservations.
+    if (url.pathname === '/api/demo/reset' && request.method === 'POST') {
+      return Response.json({ ok: true }, { headers: { 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0; SameSite=Lax; Secure; HttpOnly` } });
+    }
+
     if (url.pathname === '/api/family/gifts') {
       const res = await env.ASSETS.fetch(new Request(new URL('/api/family/gifts', url)));
       const data = await res.json();

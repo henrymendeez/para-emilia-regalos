@@ -4,9 +4,6 @@
   Motion uses transform and opacity, and is off with prefers-reduced-motion.
 */
 
-/* "Familia" opens the private admin page, which the demo does not have. */
-.site-header .header-link[href="/admin"] { display: none; }
-
 /* ---------- One photo treatment: every product padded on a soft tinted square ---------- */
 .gallery-slide {
   background: radial-gradient(120% 90% at 50% 40%, #fbf9f5 0%, #f2ede4 100%);
